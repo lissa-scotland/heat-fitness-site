@@ -9,9 +9,9 @@ SESS = {g["name"]: g for g in G}
 # Groups not listed here show "times to confirm".
 START = {
     "Strong and Calm": ("Tuesday 10 November", "Thursday 17 December"),
-    "The Unstiffening": ("Tuesday 10 November", "Thursday 17 December"),
+    "The Unstiffening": ("Tuesday 12 January", "Thursday 18 February"),
     "Steady and Strong": ("Monday 9 November", "Wednesday 16 December"),
-    "The Quiet Hour": ("Monday 9 November", "Wednesday 16 December"),
+    "The Quiet Hour": ("Wednesday 13 January", "Monday 22 February"),
     "Strong Bones": ("Wednesday 11 November", "Saturday 19 December"),
 }
 
@@ -19,9 +19,9 @@ START = {
 GC = "book.html#/courses/"  # the Gymcatch app embedded on our own booking page
 BOOK = {
     "Steady and Strong": GC + "47724",
-    "The Quiet Hour": GC + "47725",
+    "The Quiet Hour": GC + "49635",
     "Strong and Calm": GC + "47727",
-    "The Unstiffening": GC + "47728",
+    "The Unstiffening": GC + "49634",
     "Strong Bones": GC + "47729",
 }
 
@@ -126,8 +126,10 @@ def build(P, temp, TBC, UNDERLINE, PHONE, CYCLE_NOW, CYCLE_NEXT):
         when_a = (f"{g['when']}, starting {st[0]}. The six weeks finish on {st[1]}." if st
                   else f"{g['when']}. Exact times are being confirmed now. Check the timetable page, or text Helen and she'll let you know.")
         starts = st[0] if st else CYCLE_NOW
+        # Once a group has dates in the next cycle, "the one after that" would point back at that same cycle.
+        after = "" if st and "January" in st[0] else f", and the one after that in {CYCLE_NEXT}"
         faqs = g["faqs"] + [("When are the sessions?", when_a),
-                            ("Is it a one-off?", f"No. The groups run in six-week cycles all year. The next cycle starts {starts}, and the one after that in {CYCLE_NEXT}. You can join at the start of any cycle, and carry on from one to the next."),
+                            ("Is it a one-off?", f"No. The groups run in six-week cycles all year. The next cycle starts {starts}{after}. You can join at the start of any cycle, and carry on from one to the next."),
                             ("How do I join?", f"Book and pay online through our booking system, Gymcatch. You can use the app or book straight from your browser. If you'd like to ask a question first, text Helen on {PHONE} and she'll get back to you.")]
         faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)
         others = "".join(f'<a class="btn ghost" href="{o["slug"]}">{o["name"]}</a>' for o in GROUPS if o is not g)
@@ -144,7 +146,7 @@ def build(P, temp, TBC, UNDERLINE, PHONE, CYCLE_NOW, CYCLE_NEXT):
 </div></section>
 <section class="section"><div class="wrap split" style="align-items:start">
   <div class="stack"><h2 class="display" style="font-size:1.8rem">Is this for you?</h2><ul class="ticks">{who}</ul></div>
-  <div class="card"><h3>A six-week group</h3><p>{g["name"]} is one of our six-week groups. It meets twice a week, once downstairs in the gym and once upstairs in the studio, with {s["size"].lower()} people so Helen gets to know everyone. It runs in six-week cycles all year: the next starts {starts}, and the one after that in {CYCLE_NEXT}. When your six weeks are up, you can carry on into the next cycle or move into any class on our <a href="classes.html">regular timetable</a>.</p>
+  <div class="card"><h3>A six-week group</h3><p>{g["name"]} is one of our six-week groups. It meets twice a week, once downstairs in the gym and once upstairs in the studio, with {s["size"].lower()} people so Helen gets to know everyone. It runs in six-week cycles all year: the next starts {starts}{after}. When your six weeks are up, you can carry on into the next cycle or move into any class on our <a href="classes.html">regular timetable</a>.</p>
   <div class="meta"><span><b>{g["when"]}</b>{"" if st else ", times " + TBC()}</span><span><b>£50</b> for six weeks</span></div>
   <span data-places="{g["name"]}" hidden></span>
   <div class="cta-row">{book_btn(g["name"])}</div>
